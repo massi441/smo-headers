@@ -10,6 +10,8 @@
 
 namespace nn {
 namespace g3d {
+class ResShaderAssign;
+
 typedef void* TextureRef;
 
 class ResMaterial {
@@ -22,7 +24,12 @@ public:
     void Reset();
     void Reset(u32);
 
-    u8 _0[0xB4];
+    const ResShaderAssign* GetShaderAssign() const { return pShaderAssign; }
+
+private:
+    u8 _0[0x28];
+    ResShaderAssign* pShaderAssign;
+    u8 _30[0x88];
 };
 }  // namespace g3d
 }  // namespace nn

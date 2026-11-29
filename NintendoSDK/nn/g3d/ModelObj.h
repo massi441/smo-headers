@@ -1,12 +1,12 @@
 #pragma once
 
+#include <nn/g3d/MaterialObj.h>
+#include <nn/g3d/ShapeObj.h>
 #include <nn/types.h>
 
 namespace nn::g3d {
 
-class MaterialObj;
 class ResModel;
-class ShapeObj;
 class SkeletonObj;
 
 // TODO
@@ -19,6 +19,10 @@ public:
     nn::g3d::MaterialObj* FindMaterial(char const* materialName);
 
     s32 GetNumShapes() const { return m_NumShapes; }
+    s32 GetNumMaterials() const { return m_NumMaterials; }
+
+    ShapeObj* GetShape(int shapeIndex) const { return &m_Shapes[shapeIndex]; }
+    MaterialObj* GetMaterial(int materialIndex) const { return &m_Materials[materialIndex]; }
 
     s32 get_8c() const { return _8c; }
 
