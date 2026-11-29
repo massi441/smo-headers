@@ -131,6 +131,7 @@ public:
 
     SimpleModelEnv* getModelEnv() const;
     agl::DrawContext* getDrawContext() const;
+    GBufferArray* getDrawEnvGBufferArray() const { return mDrawEnvGBufferArray; }
     ShaderCubeMapKeeper* getShaderCubeMapKeeper() const;
     const sead::PtrArray<UniformBlock>* getViewIndexedUboArray(const char*) const;
     void setViewIndexedUboArray(const char*, const sead::PtrArray<UniformBlock>*);

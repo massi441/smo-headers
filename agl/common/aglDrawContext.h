@@ -26,13 +26,12 @@ public:
     void barrierShader(u32 flags);
     bool isTextureDirty(u32 unused, s32 index) const;
     void setTextureDirty(s32 index);
-    void changeShaderType(ShaderMode mode, ShaderOptimizeType optimizeType);
+    void changeShaderMode(ShaderMode mode, ShaderOptimizeType optimizeType);
     void setCommandBufferTemporary();
 
     const RenderBuffer* getRenderBuffer() const { return mBoundRenderBuffer; }
 
 private:
-    void* gap[5];
     DisplayList* mCommandBuffer;
     const RenderBuffer* mBoundRenderBuffer;
     u8 _100;
@@ -43,6 +42,7 @@ private:
     u32 _10c;
     void* gap2[19];
     long mTextureDirty;
+    void* gap3[5];
 };
 
 }  // namespace agl
