@@ -48,7 +48,7 @@ public:
     void loadAll(const char* archivePath, sead::Heap* heap, const char* resourceCategory);
     void load(const char* archivePath, const char* shaderName, sead::Heap* heap, u32 createFlags);
 
-    static void initAndLoadAllFromDir(const char* directory, sead::Heap*, sead::Heap*);
+    void initAndLoadAllFromDir(const char* directory, sead::Heap* heap, sead::Heap*);
 
     agl::ShaderProgram* getShaderProgram(const char* programName) const;
     agl::ShaderProgram* tryGetShaderProgram(const char* programName) const;
