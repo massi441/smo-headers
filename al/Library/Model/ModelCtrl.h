@@ -45,6 +45,15 @@ public:
 
     void setDirtyTexture();
 
+    void setModelProgConstant0(f32);
+    void setModelProgConstant1(f32);
+    void setModelProgConstant2(f32);
+    void setModelProgConstant3(f32);
+    void setModelProgConstant4(f32);
+    void setModelProgConstant5(f32);
+    void setModelProgConstant6(f32);
+    void setModelProgConstant7(f32);
+
 private:
     nn::g3d::ModelObj* mModelObj;
     s32 _8;
