@@ -1,6 +1,7 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include <math/seadVector.h>
 
 // TODO: Someone should add this to nnheaders!
 namespace nn::g3d {
@@ -13,6 +14,7 @@ class GraphicsContext;
 }
 
 namespace al {
+struct ActorInitInfo;
 class Scene;
 class LiveActor;
 
@@ -36,4 +38,9 @@ bool isGraphicsQualityModeConsole(const al::LiveActor* actor);
 void requestUpdateMaterialInfo(al::Scene*);
 void validateGpuStressAnalyzer(al::Scene*);
 void invalidateGpuStressAnalyzer(al::Scene*);
+
+void registerGraphicsPreset(const char* presetName, const char* cubeMapUnitName, const char* cubeMapArchiveName,
+                            const al::ActorInitInfo& info, bool isCreateSky);
+void requestGraphicsPreset(const al::LiveActor* actor, const char* presetName, s32 priority, s32 inFrames,
+                           s32 outFrames, const sead::Vector3f& angle);
 }  // namespace alGraphicsFunction
