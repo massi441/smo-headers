@@ -10,11 +10,14 @@
 #include "MapObj/WorldMapParts.h"
 #include "MapObj/WorldMapRoute.h"
 
+class ShineTowerCommonKeeper;
 class ShineTowerRocket;
 class StageSceneStateCollectionList;
 class TalkMessage;
+class WorldMapMovieUpdater;
 
 namespace al {
+class DirLightParam;
 struct SceneInitInfo;
 class SimpleLayoutAppearWaitEnd;
 class WipeSimple;
@@ -80,24 +83,25 @@ public:
     WorldMapPlayerIcon* mPlayerIcon;
     al::LiveActor* mWorldMapKoopaShip;
     ShineTowerRocket* mShineTowerRocket;
-    void* field_c0;
-    char field_c8;
-    char field_c9[47];
-    void* field_f8;
-    s32 mWorldIndexBoss;
-    void* field_100;
-    s32 mWorldNum;
-    s32 field_108;
-    s32* field_110;
-    void* field_118;
-    void* field_11c;
-    void* field_120;
-    void* field_128;
+    ShineTowerCommonKeeper* mPlayerIconCommonKeeper;
+    sead::Matrix34f mPlayerIconCommonMtx;
+    s32 mCurrentWorldId;
+    s32 mDecidedWorldId;
+    s32 mCameraStartWorldId;
+    s32 mUnlockWorldNum;
+    s32 mSelectedIndex;
+    s32* mUnlockWorldIds;
+    s32 mNextLockedWorldNum;
+    s32 mSelectedNextLockedIndex;
+    s32* mNextLockedWorldIds;
+    WorldMapMovieUpdater* mMovieUpdater;
     void* field_130;
     WorldMapCamera* mWorldMapCamera;
-    void* field_140;
+    al::DirLightParam* mDirLightParam;
     StageSceneStateCollectionList* mStateCollectionList;
-    bool field_150;
-    bool mIsGotAllShine;
+    bool mIsOpenDemo;
+    bool mIsRouteLoop;
     sead::PtrArrayImpl* mPtrArray;
 };
+
+static_assert(sizeof(StageSceneStateWorldMap) == 0x160);
