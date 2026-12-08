@@ -29,6 +29,7 @@ public:
     const al::LiveActor* getEarth() const { return mEarth; }
     const sead::Vector3f& getCameraPos() const { return mCameraPos; }
     const sead::Vector3f& getCameraAt() const { return mCameraAt; }
+    const sead::Vector3f& getCameraUp() const { return mCameraUp; }
     const sead::Quatf& getCurrentQuat() const { return mCurrentQuat; }
     sead::Quatf& getTargetQuat() { return mTargetQuat; }
 

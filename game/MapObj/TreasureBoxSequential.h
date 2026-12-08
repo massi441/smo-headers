@@ -48,6 +48,10 @@ public:
 
     al::SimpleLayoutAppearWaitEnd* getBalloon() const { return mBalloon; }
 
+    al::CollisionObj* getCloseCollision() const { return mCloseCollision; }
+
+    al::CollisionObj* getOpenCollision() const { return mOpenCollision; }
+
 private:
     Shine* mShine;
     al::CollisionObj* mCloseCollision;

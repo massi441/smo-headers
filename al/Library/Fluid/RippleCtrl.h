@@ -37,8 +37,13 @@ public:
 
     void set_110(bool update) { _110 = update; }
 
+    LiveActor* getParent() const { return mParent; }
+
+private:
+    LiveActor* mParent = nullptr;
+    unsigned char _10[0x100];
+
 public:
-    unsigned char _8[0x108];
     bool _110 = false;
     unsigned char _111[0x17];
 };
